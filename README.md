@@ -1,45 +1,56 @@
-# Markas Endog
+<div align="center">
+  <img src="./app/public/logo-markas-endog.png" alt="Markas Endog Logo" width="140" />
+  <h1>Markas Endog</h1>
+  <p><strong>Sistem Manajemen Operasional Peternakan Ayam Petelur Terpadu</strong></p>
+  <p>
+    Pantau produksi telur harian, kelola stok & konsumsi pakan otomatis, dan catat arus kas peternakan dalam satu dashboard modern.
+  </p>
 
-Aplikasi web manajemen operasional peternakan ayam petelur untuk memantau produksi telur harian, inventaris pakan, dan laporan keuangan secara terpadu.
+  <p>
+    <a href="https://markas-endog.vercel.app">
+      <img src="https://img.shields.io/badge/Live%20Demo-markas--endog.vercel.app-ea580c?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
+    </a>
+    <img src="https://img.shields.io/badge/Next.js-App%20Router-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
+    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Tailwind%20CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+  </p>
+</div>
 
-## Fitur Utama
+---
 
-- **Beranda (`/beranda`)**
-  - Ringkasan produksi telur hari ini, sisa stok pakan & estimasi hari habis, serta ringkasan arus kas.
-  - Peringatan otomatis saat stok pakan menipis atau kritis.
-  - Grafik produksi telur mingguan dan grafik arus kas bulanan.
+## ✨ Fitur Utama
 
-- **Produksi Telur (`/produksi`)**
-  - Pencatatan panen harian (jumlah tray, telur eceran, telur rusak/pecah, dan total berat dalam kg).
-  - Perhitungan otomatis total butir telur dan riwayat produksi.
+| Menu | Deskripsi Fitur |
+| :--- | :--- |
+| 🏠 **Beranda** (`/beranda`) | Ringkasan panen telur hari ini, sisa stok pakan & estimasi hari habis, peringatan stok menipis/kritis, grafik produksi mingguan, dan grafik arus kas bulanan. |
+| 🥚 **Produksi Telur** (`/produksi`) | Pencatatan panen harian (tray, telur eceran, telur pecah/rusak, berat kg), kalkulasi otomatis total butir telur, riwayat produksi, serta ekspor data. |
+| 🌾 **Inventaris Pakan** (`/inventaris`) | Pencatatan pembelian stok pakan (`L83-1`, `L83`, `Par-L`, atau `Lainnya` dengan input manual), pengurangan stok otomatis setiap hari mengikuti input pemakaian terakhir pengguna, grafik tren pemakaian, dan ekspor Excel. |
+| 💰 **Laporan Keuangan** (`/laporan`) | Pencatatan transaksi pemasukan & pengeluaran serta acuan harga pasar telur melalui **pop-up modal**, filter per bulan/jenis, grafik arus kas, cetak laporan, dan ekspor Excel. |
+| 👤 **Profil Peternakan** (`/profil`) | Pengelolaan informasi peternakan, data admin, dan jumlah populasi ayam. |
 
-- **Inventaris & Manajemen Pakan (`/inventaris`)**
-  - Pencatatan pembelian stok pakan dengan pilihan jenis pakan (`L83-1`, `L83`, `Par-L`, dan `Lainnya` untuk input manual).
-  - Pencatatan konsumsi pakan harian dengan pengurangan stok otomatis setiap hari mengikuti input pemakaian terakhir pengguna (atau target manual).
-  - Grafik tren pemakaian pakan harian dan ekspor data ke Excel.
+---
 
-- **Laporan Keuangan (`/laporan`)**
-  - Pencatatan transaksi pemasukan dan pengeluaran melalui pop-up modal.
-  - Pencatatan acuan harga pasar telur (per kg dan per tray) melalui pop-up modal.
-  - Filter transaksi berdasarkan jenis dan bulan, grafik keuangan bulanan, cetak laporan, dan ekspor Excel.
-
-- **Profil Peternakan (`/profil`)**
-  - Pengelolaan informasi peternakan, admin, dan jumlah populasi ayam.
-
-## Teknologi
+## 🛠️ Teknologi yang Digunakan
 
 - **Framework**: Next.js (App Router) & React
 - **Bahasa**: TypeScript
-- **Styling**: Tailwind CSS
-- **Grafik**: Recharts
+- **Styling**: Tailwind CSS (mendukung Light & Dark Mode)
+- **Visualisasi Data**: Recharts
 - **Ikon**: Lucide React
 
-## Menjalankan Secara Lokal
+---
+
+## 🚀 Menjalankan Secara Lokal
 
 ```bash
+# 1. Masuk ke direktori aplikasi
 cd app
+
+# 2. Install dependencies
 npm install
+
+# 3. Jalankan development server
 npm run dev
 ```
 
-Buka [http://localhost:3000](http://localhost:3000) di browser.
+Buka [http://localhost:3000](http://localhost:3000) di browser Anda.
