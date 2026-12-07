@@ -22,11 +22,10 @@ import { formatRupiah, calculateFeedDaysLeft, toISODate } from '@/lib/utils';
 import { exportInventarisExcel } from '@/lib/exportUtils';
 
 const FEED_TYPES = [
-  { value: 'Pakan Layer A', label: 'Pakan Layer A' },
-  { value: 'Pakan Layer B', label: 'Pakan Layer B' },
-  { value: 'Pakan Starter', label: 'Pakan Starter' },
-  { value: 'Pakan Grower', label: 'Pakan Grower' },
-  { value: 'Konsentrat', label: 'Konsentrat' },
+  { value: 'L83-1', label: 'L83-1' },
+  { value: 'L83', label: 'L83' },
+  { value: 'Par-L', label: 'Par-L' },
+  { value: 'Lainnya', label: 'Lainnya (Input Sendiri)' },
 ];
 
 export default function InventarisPage() {
@@ -55,7 +54,8 @@ export default function InventarisPage() {
 
   const [buyForm, setBuyForm] = useState({
     date: toISODate(),
-    feed_type: 'Pakan Layer A',
+    feed_type: 'L83-1',
+    custom_feed_type: '',
     quantity_kg: '',
     price_per_kg: '',
     supplier: '',
@@ -107,15 +107,19 @@ export default function InventarisPage() {
 
   const handleBuySubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const resolvedFeedType =
+      buyForm.feed_type === 'Lainnya'
+        ? buyForm.custom_feed_type.trim() || 'Lainnya'
+        : buyForm.feed_type;
     addFeedInventory({
       date: buyForm.date,
-      feed_type: buyForm.feed_type,
+      feed_type: resolvedFeedType,
       quantity_kg: parseFloat(buyForm.quantity_kg) || 0,
       price_per_kg: parseFloat(buyForm.price_per_kg) || 0,
       supplier: buyForm.supplier,
       notes: buyForm.notes,
     });
-    setBuyForm({ date: toISODate(), feed_type: 'Pakan Layer A', quantity_kg: '', price_per_kg: '', supplier: '', notes: '' });
+    setBuyForm({ date: toISODate(), feed_type: 'L83-1', custom_feed_type: '', quantity_kg: '', price_per_kg: '', supplier: '', notes: '' });
     setShowBuyForm(false);
   };
 
@@ -493,6 +497,17 @@ export default function InventarisPage() {
               value={buyForm.feed_type}
               onChange={e => setBuyForm({ ...buyForm, feed_type: e.target.value })}
             />
+            {buyForm.feed_type === 'Lainnya' && (
+              <Input
+                id="buy-custom-type"
+                label="Nama Jenis Pakan"
+                type="text"
+                placeholder="Masukkan jenis pakan..."
+                value={buyForm.custom_feed_type}
+                onChange={e => setBuyForm({ ...buyForm, custom_feed_type: e.target.value })}
+                required
+              />
+            )}
             <Input
               id="buy-qty"
               label="Jumlah (kg)"

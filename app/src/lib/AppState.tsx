@@ -145,14 +145,48 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const getFeedStockKg = () => {
     const totalIn = feedInventory.reduce((s, f) => s + f.quantity_kg, 0);
-    const totalOut = feedUsages.reduce((s, u) => s + u.quantity_kg, 0);
+    if (feedUsages.length === 0) return totalIn;
+
+    // Map each date to its latest recorded usage (by created_at)
+    const usageByDate = new Map<string, number>();
+    const sortedAsc = [...feedUsages].sort((a, b) => {
+      const dateCmp = a.date.localeCompare(b.date);
+      if (dateCmp !== 0) return dateCmp;
+      return a.created_at.localeCompare(b.created_at);
+    });
+    for (const u of sortedAsc) {
+      usageByDate.set(u.date, u.quantity_kg);
+    }
+
+    const startDateStr = sortedAsc[0].date;
+    const todayStr = new Date().toISOString().split('T')[0];
+
+    let totalOut = 0;
+    let currentRate = sortedAsc[0].quantity_kg;
+    const cursor = new Date(`${startDateStr}T00:00:00`);
+    const end = new Date(`${todayStr}T00:00:00`);
+
+    while (cursor <= end) {
+      const key = cursor.toISOString().split('T')[0];
+      if (usageByDate.has(key)) {
+        currentRate = usageByDate.get(key)!;
+      }
+      totalOut += currentRate;
+      cursor.setDate(cursor.getDate() + 1);
+    }
+
     return Math.max(0, totalIn - totalOut);
   };
 
-  // Rata-rata murni dari data historis pemakaian
+  // Pemakaian harian otomatis mengikuti input terakhir pengguna sampai diubah lagi
   const getAutoAvgDailyUsage = () => {
-    if (feedUsages.length === 0) return 83;
-    return feedUsages.reduce((s, u) => s + u.quantity_kg, 0) / feedUsages.length;
+    if (feedUsages.length === 0) return 0;
+    const latest = [...feedUsages].sort((a, b) => {
+      const dateCmp = b.date.localeCompare(a.date);
+      if (dateCmp !== 0) return dateCmp;
+      return b.created_at.localeCompare(a.created_at);
+    })[0];
+    return latest.quantity_kg;
   };
 
   // Gunakan target manual jika diset, fallback ke rata-rata historis

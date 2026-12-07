@@ -247,12 +247,13 @@ export default function LaporanPage() {
 
 
       {/* Market Price Form */}
-      {showPriceForm && (
-        <Card padding="md">
-          <h3 className="font-bold text-sm mb-3" style={{ color: 'var(--text-primary)' }}>
-            Input Acuan Harga Pasar Telur
-          </h3>
-          <form onSubmit={handlePriceSubmit} className="space-y-4">
+      <Modal
+        isOpen={showPriceForm}
+        onClose={() => setShowPriceForm(false)}
+        title="Input Acuan Harga Pasar Telur"
+        maxWidth="xl"
+      >
+        <form onSubmit={handlePriceSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <Input
                 id="price-date"
@@ -329,16 +330,16 @@ export default function LaporanPage() {
               </table>
             </div>
           )}
-        </Card>
-      )}
+      </Modal>
 
-      {/* Transaction Form */}
-      {showForm && (
-        <Card padding="md">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-sm" style={{ color: 'var(--text-primary)' }}>
-              Catat Transaksi Baru
-            </h3>
+      {/* Transaction Form Modal */}
+      <Modal
+        isOpen={showForm}
+        onClose={() => setShowForm(false)}
+        title="Catat Transaksi Baru"
+        maxWidth="xl"
+      >
+        <div className="flex items-center justify-end mb-4">
             {/* Toggle income/expense */}
             <div className="flex rounded-lg border overflow-hidden p-0.5" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-primary)' }}>
               <button
@@ -411,8 +412,7 @@ export default function LaporanPage() {
               </Button>
             </div>
           </form>
-        </Card>
-      )}
+      </Modal>
 
       {/* Filter and Table Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
